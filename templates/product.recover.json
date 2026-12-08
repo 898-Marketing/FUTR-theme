@@ -544,31 +544,31 @@
     "slideshow_gcwmhd": {
       "type": "slideshow",
       "blocks": {
-        "image_Ae8KWP": {
+        "image_gLU4a7": {
           "type": "image",
           "settings": {
             "title": "",
             "text": "",
-            "first_button_link": "shopify://collections/futr-merch",
-            "first_button_label": "Add To Cart",
+            "first_button_link": "",
+            "first_button_label": "",
             "second_button_link": "",
             "second_button_label": "",
-            "button_disclaimer": "Offer valid with the purchase of any two full-size FUTR supplement products. Free FUTR tee must be added to cart.",
+            "button_disclaimer": "",
             "buttons_style": "filled",
-            "override_button_colors": true,
-            "button-background": "#ffffff",
-            "button-text": "#000000",
-            "image": "shopify://shop_images/1920x1080_26a62ee8-61c5-465b-aa06-1a5cc4f13189.jpg",
-            "text_position": "bottom_left",
-            "desktop-caption-heading-size": 112,
+            "override_button_colors": false,
+            "button-background": "#e68819",
+            "button-text": "#ffffff",
+            "image": "shopify://shop_images/newslide.jpg",
+            "text_position": "center_left",
+            "desktop-caption-heading-size": 60,
             "desktop-caption-body-text-size": 24,
-            "content_max_width": 60,
-            "tablet-caption-heading-size": 76,
+            "content_max_width": 100,
+            "tablet-caption-heading-size": 48,
             "tablet-caption-body-text-size": 20,
-            "content_max_width_tablet": 60,
-            "mobile_image": "shopify://shop_images/1080x1080-_1.jpg",
-            "mobile_text_position": "center",
-            "mobile-caption-heading-size": 40,
+            "content_max_width_tablet": 100,
+            "mobile_image": "shopify://shop_images/1080x1080_341701ce-229e-4253-a6ba-7a1f5ba08e49.jpg",
+            "mobile_text_position": "center_left",
+            "mobile-caption-heading-size": 36,
             "mobile-caption-body-text-size": 16,
             "caption-text": "#ffffff",
             "image_overlay": "#000000",
@@ -577,7 +577,7 @@
         }
       },
       "block_order": [
-        "image_Ae8KWP"
+        "image_gLU4a7"
       ],
       "name": "t:sections.image--slideshow.presets.name",
       "settings": {

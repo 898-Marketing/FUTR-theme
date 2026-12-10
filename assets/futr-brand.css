@@ -369,7 +369,10 @@ body.js-drawer-open #PopupOverlay {
   #slide-up .popup--body input::placeholder { text-align: left !important; }
   #slide-up .popup--body .input-group > span { flex: 0 0 auto; }
   #slide-up #BottomPopupSubscribe { width: auto; margin: 0; padding: 8px 14px; min-height: 40px; }
-  #slide-up .popup--body form > span { display: block; margin-top: 6px; font-size: 10px; line-height: 1.3; opacity: .75; }
+  #slide-up .popup--body form > span { display: block; margin-top: 6px; opacity: .75; }
+  /* hCaptcha note under Subscribe: 10px, links included */
+  #slide-up .popup--body form > span,
+  #slide-up .popup--body form > span * { font-size: 10px !important; line-height: 1.3; }
   #slide-up .popup--body .social-media-footer { display: none; }
   #slide-up .popup--body .note.form-success { margin: 0; font-size: 15px; }
   #slide-up .popup--close-btn { top: 10px; right: 10px; }

@@ -300,6 +300,41 @@
     {% if settings.desktop-popup-style == 'fullscreen' %}
       <div id="PopupOverlay" class="popup-overlay"></div>
     {% endif %}
+    <script>
+      /* FUTR: the "Join the Roster" popup shows once, then stays away for the
+         "pop-up-time" days set in Theme settings, even if it is never closed.
+         - The theme keeps a "popup-visible" flag until the X is clicked, so the
+           popup came back on every page. Clear it on each page load, unless the
+           visitor just submitted the form (the success message must show).
+         - A click or tap outside the popup closes it, the same as the X.
+         Runs before theme.min.js (deferred module). */
+      (function () {
+        var SUBMITTED = 'futr-popup-submitted';
+        try {
+          if (location.pathname !== '/challenge') {
+            if (sessionStorage.getItem(SUBMITTED)) {
+              sessionStorage.removeItem(SUBMITTED);
+            } else {
+              localStorage.removeItem('popup-visible');
+            }
+          }
+        } catch (e) {}
+
+        var popup = document.getElementById('popup');
+        if (!popup) return;
+
+        popup.addEventListener('submit', function () {
+          try { sessionStorage.setItem(SUBMITTED, '1'); } catch (e) {}
+        });
+
+        document.addEventListener('click', function (event) {
+          if (!popup.classList.contains('visible')) return;
+          if (event.target.closest('#slide-up, #fullscreen')) return;
+          var close = popup.querySelector(popup.classList.contains('fullscreen') ? '.popup--close' : '.popup--close-btn');
+          if (close) close.click();
+        });
+      })();
+    </script>
   {% endif %}
 
   {% if settings.enable_verification_popup or settings.verification-pop-up__test-mode %}

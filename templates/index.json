@@ -361,7 +361,7 @@
         "grid-desktop": 3,
         "grid-mobile": "1",
         "custom_grid_spacing": true,
-        "grid_spacing_desktop": 50,
+        "grid_spacing_desktop": 20,
         "colors": "dark"
       }
     },

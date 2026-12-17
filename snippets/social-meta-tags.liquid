@@ -14,7 +14,7 @@
   {%- capture og_image_secure_url_tags -%}<meta property="og:image:secure_url" content="https:{{ page_image | image_url: width: 1200 }}">{%- endcapture -%}
 {%- endif -%}
 
-{% comment %} Template specific overides {% endcomment %}
+{% comment %} Template specific overrides {% endcomment %}
 {% if request.page_type == 'product' %}
   {%- assign og_title = product.title | strip_html -%}
   {%- assign og_type = 'product' -%}

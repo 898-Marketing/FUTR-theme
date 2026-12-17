@@ -1,5 +1,48 @@
 {{ 'collection-template.min.css' | asset_url | stylesheet_tag: preload: true }}
 
+{%- style -%}
+  /* Homepage-style product cards (settings under "Product cards" in this
+     section). Same rules as sections/featured-collection.liquid, scoped to
+     this section so other templates are unaffected. */
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout { display: flex; flex-wrap: wrap; align-items: baseline; }
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout .grid-view-item-image { flex: 0 0 100%; }
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout .product-grid--vendor,
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout .product-grid--title { order: 1; flex: 0 1 auto; }
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout .product-grid--price {
+    order: 1;
+    margin-left: auto;
+    margin-right: 30px;
+    text-align: right;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout .product-grid--blurb,
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout .product-grid--rating,
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout [class^="card-color-swatch"] { order: 2; flex: 0 0 100%; }
+
+  #shopify-section-{{ section.id }} .product-grid--blurb {
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(var(--color-foreground), .7);
+    margin-top: 0.5rem;
+    text-align: left;
+  }
+
+  {% if section.settings.price_on_right %}
+    #shopify-section-{{ section.id }} .product-grid--title {
+      font-size: calc(var(--base-font-size) + 4px);
+    }
+    #shopify-section-{{ section.id }} .product-grid--price {
+      font-size: calc(var(--base-font-size) + 3px);
+      margin-top: -0.9em;
+    }
+  {% endif %}
+
+  {% if section.settings.hide_quick_view %}
+    #shopify-section-{{ section.id }} [data-modal-button] { display: none; }
+  {% endif %}
+{%- endstyle -%}
+
 {%-liquid 
   assign filtering_enabled = false
   if section.settings.enable_filtering or section.settings.enable_sorting
@@ -48,7 +91,11 @@
       highlight_alignment: section.settings.highlight_alignment,
       highlight_font_size: section.settings.highlight_font_size,
       highlight_collapsible_tab: section.settings.highlight_collapsible_tab,
-      highlight_button_borders: section.settings.highlight_button_borders
+      highlight_button_borders: section.settings.highlight_button_borders,
+      show_blurb: section.settings.show_blurb,
+      blurb_word_limit: section.settings.blurb_word_limit,
+      price_on_right: section.settings.price_on_right,
+      force_hover_image: section.settings.show_hover_image
     %}
 
   </div>
@@ -278,6 +325,46 @@
       "info": "t:all.Highlight_button_borders_info",
       "default": false,
       "visible_if": "{{ section.settings.highlight_collapsible_tab and section.settings.show_highlight }}"
+    },
+    {
+      "type": "header",
+      "content": "Product cards (homepage style)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_blurb",
+      "label": "Show product blurb",
+      "info": "Reads from each product's \"Blurb\" metafield, same as the homepage product grid.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "blurb_word_limit",
+      "label": "Blurb word limit",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "default": 20,
+      "info": "Safety cap in case a blurb runs long. Has no effect on shorter blurbs.",
+      "visible_if": "{{ section.settings.show_blurb }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "price_on_right",
+      "label": "Price on the right of the title",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hover_image",
+      "label": "Show second image on hover",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_quick_view",
+      "label": "Hide quick view button",
+      "default": false
     }
   ]
 }

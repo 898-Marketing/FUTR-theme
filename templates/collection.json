@@ -95,7 +95,12 @@
         "highlight_alignment": "left",
         "highlight_font_size": "medium",
         "highlight_collapsible_tab": true,
-        "highlight_button_borders": false
+        "highlight_button_borders": false,
+        "show_blurb": true,
+        "blurb_word_limit": 20,
+        "price_on_right": true,
+        "show_hover_image": true,
+        "hide_quick_view": true
       }
     },
     "text_adverts_ER8Rr8": {

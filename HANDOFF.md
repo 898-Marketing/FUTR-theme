@@ -214,3 +214,9 @@ FUTR asked that the parent confirmation screen send people to the homepage inste
 - **Popup no longer comes back:** the theme sets a `popup-visible` flag in localStorage when it shows and only clears it when the X is clicked, so ignoring the popup made it reappear on every page. An inline script in `layout/theme.liquid` (runs before `theme.min.js`) clears that flag on each page load, except right after the popup form is submitted (so the success message shows). A tap/click outside the popup now closes it like the X. After either, it stays away for "pop-up-time" days (currently 7). No changes to `theme.min.js`.
 - Klaviyo has no live forms (checked 2026-12-10), so the theme popup is the only email popup.
 - Tested in headless Chrome at phone widths with the theme's CSS and a copy of Shopify's banner CSS. Not yet tested on the dev server or live store (dev server needs a Shopify login).
+
+## Products page cards match the homepage (2026-12-17, branch `collection-grid-blurb`)
+- The collection grid (`sections/template--collection.liquid` → `snippets/main-collection-grid.liquid` → `snippets/grid-view-item.liquid`) has new Theme Editor settings under **Product cards (homepage style)**: Show product blurb, Blurb word limit, Price on the right of the title, Show second image on hover, Hide quick view button. All default to off.
+- Turned on in `templates/collection.json` (the Products collection and the Pregame/Gametime/Recover collections). FUTR Merch (`collection.futr-merch.json`) and other templates are unchanged.
+- Blurb text comes from each product's `custom.blurb` metafield, same as the homepage. Tees, towel and shaker have no blurb, so they show none.
+- CSS is copied from `sections/featured-collection.liquid` and scoped to the section id.

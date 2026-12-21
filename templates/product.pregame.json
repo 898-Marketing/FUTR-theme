@@ -604,7 +604,7 @@
     "slideshow_PKUEVj": {
       "type": "slideshow",
       "blocks": {
-        "image_dp8AgQ": {
+        "image_CEeqef": {
           "type": "image",
           "settings": {
             "title": "",
@@ -618,7 +618,7 @@
             "override_button_colors": false,
             "button-background": "#e68819",
             "button-text": "#ffffff",
-            "image": "shopify://shop_images/newslide.jpg",
+            "image": "shopify://shop_images/25_merry.jpg",
             "text_position": "center_left",
             "desktop-caption-heading-size": 60,
             "desktop-caption-body-text-size": 24,
@@ -626,7 +626,7 @@
             "tablet-caption-heading-size": 48,
             "tablet-caption-body-text-size": 20,
             "content_max_width_tablet": 100,
-            "mobile_image": "shopify://shop_images/1080x1080_341701ce-229e-4253-a6ba-7a1f5ba08e49.jpg",
+            "mobile_image": "shopify://shop_images/25_merry-mobile.jpg",
             "mobile_text_position": "center_left",
             "mobile-caption-heading-size": 36,
             "mobile-caption-body-text-size": 16,
@@ -637,7 +637,7 @@
         }
       },
       "block_order": [
-        "image_dp8AgQ"
+        "image_CEeqef"
       ],
       "name": "t:sections.image--slideshow.presets.name",
       "settings": {

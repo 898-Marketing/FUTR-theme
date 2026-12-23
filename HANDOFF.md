@@ -220,3 +220,9 @@ FUTR asked that the parent confirmation screen send people to the homepage inste
 - Turned on in `templates/collection.json` (the Products collection and the Pregame/Gametime/Recover collections). FUTR Merch (`collection.futr-merch.json`) and other templates are unchanged.
 - Blurb text comes from each product's `custom.blurb` metafield, same as the homepage. Tees, towel and shaker have no blurb, so they show none.
 - CSS is copied from `sections/featured-collection.liquid` and scoped to the section id.
+
+## Button under each homepage product card (2026-12-23, branch `featured-collection-card-button`)
+- Featured collection section has new settings under **Product card button**: Show a button under each product, Button text (default "Shop now"), Button style (filled / outlined / underlined). Off by default; on for the homepage grid (`templates/index.json`).
+- The button links to the product page and uses the section's "override button colors" when those are on.
+- Per-product text: a product's `custom.card_button_label` metafield replaces the section's text for that product. The metafield definition doesn't exist yet; create it in Settings > Custom data > Products (single line text) to edit it on each product.
+- Code: `snippets/grid-view-item.liquid` renders it (only when a section passes `card_button_label`, so other grids are unaffected); `sections/featured-collection.liquid` has the settings and CSS.

@@ -20,6 +20,10 @@
   #shopify-section-{{ section.id }} .product-grid--price-right-layout .product-grid--rating,
   #shopify-section-{{ section.id }} .product-grid--price-right-layout [class^="card-color-swatch"] { order: 2; flex: 0 0 100%; }
 
+  /* Optional button under each product card ("Product card button" settings). */
+  #shopify-section-{{ section.id }} .product-grid--card-button { margin-top: 1rem; text-align: left; }
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout .product-grid--card-button { order: 3; flex: 0 0 100%; }
+
   #shopify-section-{{ section.id }} .product-grid--blurb {
     font-size: 14px;
     line-height: 1.5;
@@ -51,6 +55,11 @@
 {%- endstyle -%}
 
 {% liquid
+  assign card_button_label = ''
+  if section.settings.show_card_button
+    assign card_button_label = section.settings.card_button_label | default: 'Shop now'
+  endif
+
   assign wrapper_classes = ''
   assign featured_collection = section.settings.collection
 
@@ -295,7 +304,9 @@
                 force_hover_image: section.settings.show_hover_image,
                 show_blurb: section.settings.show_blurb,
                 blurb_word_limit: section.settings.blurb_word_limit,
-                price_layout: section.settings.price_on_right
+                price_layout: section.settings.price_on_right,
+                card_button_label: card_button_label,
+                card_button_style: section.settings.card_button_style
               %}
             </div>
 
@@ -645,6 +656,36 @@
           "value": "underlined",
           "label": "t:all.underlined"
         }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Product card button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_button",
+      "label": "Show a button under each product",
+      "info": "Links to the product's page. To give one product different text, fill in its \"Card button label\" metafield (custom.card_button_label).",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "card_button_label",
+      "label": "Button text",
+      "default": "Shop now",
+      "visible_if": "{{ section.settings.show_card_button }}"
+    },
+    {
+      "type": "select",
+      "id": "card_button_style",
+      "label": "Button style",
+      "default": "filled",
+      "visible_if": "{{ section.settings.show_card_button }}",
+      "options": [
+        { "value": "filled", "label": "t:all.Filled" },
+        { "value": "outlined", "label": "t:all.Outlined" },
+        { "value": "underlined", "label": "t:all.underlined" }
       ]
     },
     {

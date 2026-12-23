@@ -376,6 +376,30 @@
       <div class="product-grid--blurb">{{ product.metafields.custom.blurb.value | strip_html | truncatewords: blurb_limit }}</div>
     {% endif %}
 
+    {%- comment -%}
+      Optional button under each card (featured-collection "Product card button").
+      Label comes from the section; a product's custom.card_button_label
+      metafield overrides it for that product. Links to the product page.
+    {%- endcomment -%}
+    {% if card_button_label != blank %}
+      {%- liquid
+        assign card_button_text = card_button_label
+        if product.metafields.custom.card_button_label.value != blank
+          assign card_button_text = product.metafields.custom.card_button_label.value
+        endif
+        assign card_button_id = 'grid-item--' | append: section_id
+        assign card_button_aria = card_button_text | append: ': ' | append: product.title | escape
+      -%}
+      {% render 'dynamic-section-button',
+        id: card_button_id,
+        link: product.url,
+        label: card_button_text,
+        aria_label: card_button_aria,
+        style: card_button_style,
+        div_classes: 'product-grid--card-button'
+      %}
+    {% endif %}
+
     {% liquid
       assign has_highlight_below_price = false
       if has_highlight and highlight_position == 'below_price'

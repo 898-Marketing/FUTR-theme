@@ -362,7 +362,10 @@
         "grid-mobile": "1",
         "custom_grid_spacing": true,
         "grid_spacing_desktop": 20,
-        "colors": "dark"
+        "colors": "dark",
+        "show_card_button": true,
+        "card_button_label": "Shop now",
+        "card_button_style": "filled"
       }
     },
     "product_hero_highlights_GgeymY": {

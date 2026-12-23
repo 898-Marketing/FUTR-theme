@@ -348,12 +348,15 @@
         "override_button_colors": false,
         "button_background_color": "#1f88d2",
         "button_text_color": "#ffffff",
-        "show_view_all": true,
+        "show_view_all": false,
         "view_all_text": "SHOP NOW",
         "view_all_link": "shopify://collections/products",
         "button_position": "below_products",
         "button_alignment": "center",
         "buttons_style": "filled",
+        "show_card_button": true,
+        "card_button_label": "Shop now",
+        "card_button_style": "filled",
         "section_padding_top": 0,
         "section_padding_bottom": 60,
         "layout_style": "slider",
@@ -362,10 +365,7 @@
         "grid-mobile": "1",
         "custom_grid_spacing": true,
         "grid_spacing_desktop": 20,
-        "colors": "dark",
-        "show_card_button": true,
-        "card_button_label": "Shop now",
-        "card_button_style": "filled"
+        "colors": "dark"
       }
     },
     "product_hero_highlights_GgeymY": {

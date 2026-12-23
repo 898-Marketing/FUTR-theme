@@ -167,7 +167,7 @@
             "text": "FUEL",
             "font": "heading",
             "style": "fill",
-            "font_size_desktop": 48,
+            "font_size_desktop": 36,
             "font_size_mobile": 28
           }
         },
@@ -185,7 +185,7 @@
             "text": "HYDRATE",
             "font": "heading",
             "style": "fill",
-            "font_size_desktop": 48,
+            "font_size_desktop": 36,
             "font_size_mobile": 28
           }
         },
@@ -203,7 +203,7 @@
             "text": "RECOVER",
             "font": "heading",
             "style": "fill",
-            "font_size_desktop": 48,
+            "font_size_desktop": 36,
             "font_size_mobile": 28
           }
         },
@@ -222,7 +222,7 @@
             "text": "DESIGNED FOR YOUTH ATHLETES",
             "font": "heading",
             "style": "outline",
-            "font_size_desktop": 48,
+            "font_size_desktop": 36,
             "font_size_mobile": 28
           }
         },

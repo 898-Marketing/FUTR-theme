@@ -38,12 +38,21 @@
     }
   {% endif %}
 
+  /* Optional button under each product card ("Product card button" settings). */
+  #shopify-section-{{ section.id }} .product-grid--card-button { margin-top: 1rem; text-align: left; }
+  #shopify-section-{{ section.id }} .product-grid--price-right-layout .product-grid--card-button { order: 3; flex: 0 0 100%; }
+
   {% if section.settings.hide_quick_view %}
     #shopify-section-{{ section.id }} [data-modal-button] { display: none; }
   {% endif %}
 {%- endstyle -%}
 
 {%-liquid 
+  assign card_button_label = ''
+  if section.settings.show_card_button
+    assign card_button_label = section.settings.card_button_label | default: 'Shop now'
+  endif
+
   assign filtering_enabled = false
   if section.settings.enable_filtering or section.settings.enable_sorting
     if collection.all_products_count > 1
@@ -95,7 +104,9 @@
       show_blurb: section.settings.show_blurb,
       blurb_word_limit: section.settings.blurb_word_limit,
       price_on_right: section.settings.price_on_right,
-      force_hover_image: section.settings.show_hover_image
+      force_hover_image: section.settings.show_hover_image,
+      card_button_label: card_button_label,
+      card_button_style: section.settings.card_button_style
     %}
 
   </div>
@@ -365,6 +376,36 @@
       "id": "hide_quick_view",
       "label": "Hide quick view button",
       "default": false
+    },
+    {
+      "type": "header",
+      "content": "Product card button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_button",
+      "label": "Show a button under each product",
+      "info": "Links to the product's page. To give one product different text, fill in its \"Card button label\" field on the product.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "card_button_label",
+      "label": "Button text",
+      "default": "Shop now",
+      "visible_if": "{{ section.settings.show_card_button }}"
+    },
+    {
+      "type": "select",
+      "id": "card_button_style",
+      "label": "Button style",
+      "default": "filled",
+      "visible_if": "{{ section.settings.show_card_button }}",
+      "options": [
+        { "value": "filled", "label": "t:all.Filled" },
+        { "value": "outlined", "label": "t:all.Outlined" },
+        { "value": "underlined", "label": "t:all.underlined" }
+      ]
     }
   ]
 }

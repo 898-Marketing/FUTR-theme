@@ -226,3 +226,7 @@ FUTR asked that the parent confirmation screen send people to the homepage inste
 - The button links to the product page and uses the section's "override button colors" when those are on.
 - Per-product text: a product's `custom.card_button_label` metafield replaces the section's text for that product. The metafield definition doesn't exist yet; create it in Settings > Custom data > Products (single line text) to edit it on each product.
 - Code: `snippets/grid-view-item.liquid` renders it (only when a section passes `card_button_label`, so other grids are unaffected); `sections/featured-collection.liquid` has the settings and CSS.
+
+## Products page gets the same card button (2026-12-23, branch `collection-card-button`)
+- Collection grid (`sections/template--collection.liquid`) has the same **Product card button** settings as the homepage's featured collection. On in `templates/collection.json` ("Shop now", filled).
+- Per-product text: the `custom.card_button_label` metafield definition now exists (created 2026-12-23, pinned, "Card button label"). Fill it in on a product to override the section text on both the homepage and Products page.

@@ -100,7 +100,10 @@
         "blurb_word_limit": 20,
         "price_on_right": true,
         "show_hover_image": true,
-        "hide_quick_view": true
+        "hide_quick_view": true,
+        "show_card_button": true,
+        "card_button_label": "Shop now",
+        "card_button_style": "filled"
       }
     },
     "text_adverts_ER8Rr8": {
